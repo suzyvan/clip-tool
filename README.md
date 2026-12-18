@@ -1,12 +1,14 @@
-# ClipWave Windows
+# 剪辑助手
 
-ClipWave 是一个本地运行的 Windows 视频工具，使用 Python 标准库、Tkinter 和 FFmpeg/FFprobe。
+剪辑助手是一个本地运行的 Windows 视频工具，使用 Python 标准库、Tkinter 和 FFmpeg/FFprobe。
 
-![ClipWave 界面预览](docs/preview.svg)
+上班时只能看文字版广播和直播，看到好玩的片段，就用这个工具按 SRT 时间轴快速切割、裁剪和提取音频，随后去精翻并投稿。它是自动化内容工作流的一部分，帮助从长篇文字记录中快速定位高光片段、整理素材，完成从发现内容到二次投稿的顺畅衔接。
+
+![剪辑助手界面预览](docs/preview.svg)
 
 ## 下载安装包
 
-[下载 ClipWave Windows v1.0.0 安装程序](https://github.com/suzyvan/ClipWave-Windows/releases/download/v1.0.0/ClipWave-Setup-1.0.0.exe)
+[下载剪辑助手 v1.0.0 安装程序](https://github.com/suzyvan/jianji-zhushou/releases/download/v1.0.0/ClipWave-Setup-1.0.0.exe)
 
 ## 功能
 
