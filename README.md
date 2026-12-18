@@ -8,7 +8,7 @@
 
 ## 下载安装包
 
-[下载剪辑助手 v1.0.0 安装程序](https://github.com/suzyvan/jianji-zhushou/releases/download/v1.0.0/ClipWave-Setup-1.0.0.exe)
+[下载剪辑助手 v1.0.0 安装程序](https://github.com/suzyvan/clip-editing-assistant/releases/download/v1.0.0/ClipWave-Setup-1.0.0.exe)
 
 ## 功能
 
