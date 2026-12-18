@@ -2,6 +2,8 @@
 
 ClipWave 是一个本地运行的 Windows 视频工具，使用 Python 标准库、Tkinter 和 FFmpeg/FFprobe。
 
+![ClipWave 界面预览](docs/preview.svg)
+
 ## 功能
 
 - 按 SRT 字幕时间顺序切成独立视频，每段单独重新编码并核验时长。
