@@ -1,5 +1,7 @@
 # 剪辑助手
 
+[![Vibe Coding](https://img.shields.io/badge/Vibe%20Coding-Project-2563eb)](https://github.com/topics/vibe-coding)
+
 剪辑助手是一个本地运行的 Windows 视频工具，使用 Python 标准库、Tkinter 和 FFmpeg/FFprobe。
 
 摸鱼时只能看文字版广播和直播，看到好玩的片段，就用这个工具按 SRT 时间轴快速切割、裁剪和提取音频，随后去精翻并投稿。它是自动化内容工作流的一部分，完整流程为：**听译机翻 → 此工具剪辑片段 → AI 翻译 → 人工校对并上传**，帮助从长篇文字记录中快速定位高光片段、整理素材，完成从发现内容到二次投稿的顺畅衔接。
