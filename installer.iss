@@ -1,20 +1,20 @@
-#define MyAppName "ClipWave 视频工具"
+#define MyAppName "剪辑助手"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "suzyvan"
-#define MyAppExeName "ClipWave.exe"
+#define MyAppExeName "ClipTool.exe"
 
 [Setup]
 AppId={{D4AF0A4F-9B6E-4C8B-9E4B-2F3B2C9F6A10}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={localappdata}\Programs\ClipWave
+DefaultDirName={localappdata}\Programs\ClipTool
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 OutputDir=dist\installer
-OutputBaseFilename=ClipWave-Setup-{#MyAppVersion}
+OutputBaseFilename=ClipTool-Setup-{#MyAppVersion}
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -33,7 +33,7 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加任务:"; Flags: checkedonce
 
 [Files]
-Source: "dist\ClipWave\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "dist\ClipTool\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{userprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"

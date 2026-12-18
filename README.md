@@ -8,7 +8,7 @@
 
 ## 下载安装包
 
-[下载剪辑助手 v1.0.0 安装程序](https://github.com/suzyvan/clip-tool/releases/download/v1.0.0/ClipWave-Setup-1.0.0.exe)
+[下载剪辑助手 v1.0.0 安装程序](https://github.com/suzyvan/clip-tool/releases/download/v1.0.0/ClipTool-Setup-1.0.0.exe)
 
 ## 功能
 
@@ -27,7 +27,7 @@
 - FFmpeg 和 FFprobe 已加入 `PATH`
 
 ```powershell
-python clipwave.py
+python clip_tool.py
 ```
 
 ## 打包 Windows 版本
@@ -44,7 +44,7 @@ python -m pip install -r requirements-dev.txt
 .\build.ps1 -FfmpegDir "C:\path\to\ffmpeg\bin"
 ```
 
-生成的程序位于 `dist\ClipWave\ClipWave.exe`。
+生成的程序位于 `dist\ClipTool\ClipTool.exe`。
 
 生成安装程序：
 
@@ -52,7 +52,7 @@ python -m pip install -r requirements-dev.txt
 .\build-installer.ps1 -Iscc "C:\Program Files\Inno Setup 7\ISCC.exe"
 ```
 
-生成的安装包位于 `dist\installer\ClipWave-Setup-1.0.0.exe`。
+生成的安装包位于 `dist\installer\ClipTool-Setup-1.0.0.exe`。
 
 ## 测试
 

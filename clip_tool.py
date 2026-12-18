@@ -9,7 +9,7 @@ from pathlib import Path
 from tkinter import filedialog, messagebox, ttk
 
 
-APP_NAME = "剪映小助手 · ClipWave"
+APP_NAME = "剪辑助手"
 VIDEO_TYPES = (
     "*.mp4",
     "*.mkv",
@@ -115,7 +115,7 @@ def has_video(info):
     return any(s.get("codec_type") == "video" for s in info.get("streams", []))
 
 
-class ClipWave:
+class ClipTool:
     def __init__(self, root):
         self.root = root
         root.title(APP_NAME)
@@ -142,7 +142,7 @@ class ClipWave:
         outer.pack(fill="both", expand=True)
         ttk.Label(
             outer,
-            text="ClipWave 视频工具",
+            text="剪辑助手",
             font=("Microsoft YaHei UI", 18, "bold"),
         ).pack(anchor="w")
         ttk.Label(
@@ -460,7 +460,7 @@ class ClipWave:
 
 def main():
     root = tk.Tk()
-    ClipWave(root)
+    ClipTool(root)
     root.mainloop()
 
 

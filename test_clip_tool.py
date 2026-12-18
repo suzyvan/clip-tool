@@ -1,24 +1,26 @@
+import os
+import shutil
 import tempfile
 import tkinter as tk
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-import clipwave as cw
+import clip_tool as ct
 
 
-class ClipWaveTests(unittest.TestCase):
+class ClipToolTests(unittest.TestCase):
     def test_time_seconds(self):
-        self.assertEqual(cw.time_seconds("01:02"), 62)
-        self.assertEqual(cw.time_seconds("01:02:03.5"), 3723.5)
-        self.assertEqual(cw.time_seconds("00:00:01,250"), 1.25)
+        self.assertEqual(ct.time_seconds("01:02"), 62)
+        self.assertEqual(ct.time_seconds("01:02:03.5"), 3723.5)
+        self.assertEqual(ct.time_seconds("00:00:01,250"), 1.25)
         with self.assertRaises(ValueError):
-            cw.time_seconds("01:60")
+            ct.time_seconds("01:60")
 
     def test_stamp(self):
-        self.assertEqual(cw.stamp(0), "0")
-        self.assertEqual(cw.stamp(1.25), "1.25")
-        self.assertEqual(cw.stamp(2.0), "2")
+        self.assertEqual(ct.stamp(0), "0")
+        self.assertEqual(ct.stamp(1.25), "1.25")
+        self.assertEqual(ct.stamp(2.0), "2")
 
     def test_read_srt(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -28,7 +30,7 @@ class ClipWaveTests(unittest.TestCase):
                 "2\n00:00:03.000 --> 00:00:05.000\n第二句\n",
                 encoding="utf-8-sig",
             )
-            self.assertEqual(cw.read_srt(srt), [(1.0, 2.5), (3.0, 5.0)])
+            self.assertEqual(ct.read_srt(srt), [(1.0, 2.5), (3.0, 5.0)])
 
     def test_read_srt_rejects_invalid_range(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -38,29 +40,33 @@ class ClipWaveTests(unittest.TestCase):
                 encoding="utf-8",
             )
             with self.assertRaises(ValueError):
-                cw.read_srt(srt)
+                ct.read_srt(srt)
 
     def test_ui_builds(self):
         root = tk.Tk()
         root.withdraw()
         try:
-            app = cw.ClipWave(root)
+            app = ct.ClipTool(root)
             root.update_idletasks()
-            self.assertEqual(root.title(), cw.APP_NAME)
+            self.assertEqual(root.title(), ct.APP_NAME)
             self.assertEqual(app.start.get(), "00:00")
         finally:
             root.destroy()
 
     def test_cut_one_with_bundled_ffmpeg(self):
-        ffmpeg = Path(r"D:\Game\tools\ClipWave-Windows\_internal\bin\ffmpeg.exe")
-        ffprobe = Path(r"D:\Game\tools\ClipWave-Windows\_internal\bin\ffprobe.exe")
-        if not ffmpeg.exists() or not ffprobe.exists():
+        ffmpeg_dir = os.environ.get("CLIP_TOOL_FFMPEG_DIR")
+        ffmpeg = Path(ffmpeg_dir) / "ffmpeg.exe" if ffmpeg_dir else None
+        ffprobe = Path(ffmpeg_dir) / "ffprobe.exe" if ffmpeg_dir else None
+        if (ffmpeg is None or ffprobe is None) and shutil.which("ffmpeg") and shutil.which("ffprobe"):
+            ffmpeg = Path(shutil.which("ffmpeg"))
+            ffprobe = Path(shutil.which("ffprobe"))
+        if ffmpeg is None or ffprobe is None or not ffmpeg.exists() or not ffprobe.exists():
             self.skipTest("本机没有可用的 FFmpeg 样例")
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             source = root / "source.mp4"
             target = root / "target.mp4"
-            generated = cw.subprocess.run(
+            generated = ct.subprocess.run(
                 [
                     str(ffmpeg),
                     "-hide_banner",
@@ -84,14 +90,14 @@ class ClipWaveTests(unittest.TestCase):
                     str(source),
                 ],
                 capture_output=True,
-                creationflags=getattr(cw.subprocess, "CREATE_NO_WINDOW", 0),
+                creationflags=getattr(ct.subprocess, "CREATE_NO_WINDOW", 0),
             )
             self.assertEqual(generated.returncode, 0, generated.stderr[-500:])
             with (
-                patch.object(cw, "binary", side_effect=lambda name: str(ffmpeg if name == "ffmpeg" else ffprobe)),
-                patch.object(cw.messagebox, "showinfo"),
+                patch.object(ct, "binary", side_effect=lambda name: str(ffmpeg if name == "ffmpeg" else ffprobe)),
+                patch.object(ct.messagebox, "showinfo"),
             ):
-                app = cw.ClipWave.__new__(cw.ClipWave)
+                app = ct.ClipTool.__new__(ct.ClipTool)
                 actual = app._cut_one(source, root, 0.5, 1.5, target)
                 self.assertTrue(target.exists())
                 self.assertAlmostEqual(actual, 1.0, delta=0.25)
