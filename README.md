@@ -4,6 +4,10 @@ ClipWave 是一个本地运行的 Windows 视频工具，使用 Python 标准库
 
 ![ClipWave 界面预览](docs/preview.svg)
 
+## 下载安装包
+
+[下载 ClipWave Windows v1.0.0 安装程序](https://github.com/suzyvan/ClipWave-Windows/releases/download/v1.0.0/ClipWave-Setup-1.0.0.exe)
+
 ## 功能
 
 - 按 SRT 字幕时间顺序切成独立视频，每段单独重新编码并核验时长。
@@ -39,6 +43,14 @@ python -m pip install -r requirements-dev.txt
 ```
 
 生成的程序位于 `dist\ClipWave\ClipWave.exe`。
+
+生成安装程序：
+
+```powershell
+.\build-installer.ps1 -Iscc "C:\Program Files\Inno Setup 7\ISCC.exe"
+```
+
+生成的安装包位于 `dist\installer\ClipWave-Setup-1.0.0.exe`。
 
 ## 测试
 
