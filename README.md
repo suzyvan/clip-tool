@@ -18,42 +18,6 @@
 - 从常见视频格式提取完整音轨或指定时间范围的 WAV。
 - 支持 16 位或 24 位 PCM，并可选择保留原采样率或指定采样率。
 
-## 运行源码
-
-环境要求：
-
-- Windows 10/11
-- Python 3.14
-- FFmpeg 和 FFprobe 已加入 `PATH`
-
-```powershell
-python clip_tool.py
-```
-
-## 打包 Windows 版本
-
-安装 PyInstaller：
-
-```powershell
-python -m pip install -r requirements-dev.txt
-```
-
-准备 `ffmpeg.exe` 和 `ffprobe.exe`，然后执行：
-
-```powershell
-.\build.ps1 -FfmpegDir "C:\path\to\ffmpeg\bin"
-```
-
-生成的程序位于 `dist\ClipTool\ClipTool.exe`。
-
-生成安装程序：
-
-```powershell
-.\build-installer.ps1 -Iscc "C:\Program Files\Inno Setup 7\ISCC.exe"
-```
-
-生成的安装包位于 `dist\installer\ClipTool-Setup-1.0.0.exe`。
-
 ## 测试
 
 ```powershell
