@@ -8,9 +8,9 @@
 
 ![剪辑助手界面预览](docs/preview.svg)
 
-## 下载安装包
+## 下载
 
-[下载剪辑助手 v1.0.0 安装程序](https://github.com/suzyvan/clip-tool/releases/download/v1.0.0/ClipTool-Setup-1.0.0.exe)
+[下载单文件版 ClipTool-1.0.0.exe](https://github.com/suzyvan/clip-tool/releases/download/v1.0.0/ClipTool-1.0.0.exe)
 
 ## 功能
 
@@ -23,7 +23,7 @@
 
 ## 测试
 
-源码功能已按成熟工具的标准完成测试；但当前发布包是在打包后直接发布，尚未对安装包本身单独进行安装流程测试。
+源码功能已按成熟工具的标准完成测试；发布文件为无需安装的单文件可执行程序。
 
 ## 说明
 
