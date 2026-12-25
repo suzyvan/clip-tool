@@ -42,6 +42,11 @@ class ClipToolTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 ct.read_srt(srt)
 
+    def test_normalize_path_uses_windows_separators(self):
+        with patch.object(ct.os, "name", "nt"):
+            self.assertEqual(ct.normalize_path("D:/Videos/example.mp4"), r"D:\Videos\example.mp4")
+            self.assertEqual(ct.normalize_path("  //server/share/a.mp4  "), r"\\server\share\a.mp4")
+
     def test_ui_builds(self):
         root = tk.Tk()
         root.withdraw()
@@ -50,6 +55,11 @@ class ClipToolTests(unittest.TestCase):
             root.update_idletasks()
             self.assertEqual(root.title(), ct.APP_NAME)
             self.assertEqual(app.start.get(), "00:00")
+            self.assertEqual(
+                [app.notebook.tab(tab, "text") for tab in app.notebook.tabs()],
+                ["按 SRT 剪切", "按时间裁剪", "提取 WAV", "字幕合成"],
+            )
+            self.assertEqual(root.geometry().split("+")[0], "780x560")
         finally:
             root.destroy()
 
